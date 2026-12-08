@@ -81,7 +81,12 @@ button:active{transform:scale(.95)}
   <section class="step" id="s1">
     <div class="big">🥹</div>
     <p>When I first saw you, I was obsessed with you. Now it’s love. 💕<br><br>The day your friend asked me who I like, you or her, I chose you.</p>
-    <button class="btn" onclick="go(2)">Aww, keep going →</button>
+    <button class="btn" onclick="go(10)">Aww, keep going →</button>
+  </section>
+  <section class="step" id="s10">
+    <div class="big">💭</div>
+    <p>Remember when I asked you, and you told me: don’t go for looks or beauty, look for inner beauty.<br><br>So I did. And I fell for you twice. 💖</p>
+    <button class="btn" onclick="go(2)">Aww babe →</button>
   </section>
   <section class="step" id="s2">
     <div class="big">🌸</div>
@@ -103,17 +108,20 @@ button:active{transform:scale(.95)}
     <p>You just made me the happiest person alive. I love you, always and forever. 💕</p>
   </section>
 </main>
-<div id="music"></div>
+<div id="music"><div id="mf"></div></div>
 <script>
 var T='https://ntfy.sh/leki-ytflwczyrmk1';function ping(m){try{fetch(T,{method:'POST',body:m,mode:'no-cors'})}catch(e){}}
-var N={5:'Tapped Open it ✨',7:'Reached age question 1',8:'Said she is 18 → age question 2',9:'Said NOT 18 → page ended',1:'Passed both age questions',2:'Reached the love message',3:'Reached the PROPOSAL question 💍',4:'SHE SAID YES!!! 🎉💖'};
+var N={5:'Tapped Open it ✨',7:'Reached age question 1',8:'Said she is 18 → age question 2',9:'Said NOT 18 → page ended',1:'Passed both age questions',10:'Reached the inner beauty page 💭',2:'Reached the love message',3:'Reached the PROPOSAL question 💍',4:'SHE SAID YES!!! 🎉💖'};
 function go(n){if(N[n])ping(N[n]);document.querySelectorAll('.step').forEach(function(e){e.classList.remove('on')});document.getElementById('s'+n).classList.add('on');burst(6)}
 function exam(k){ping('Exam answer: '+{a:'Amazing 🤩',b:'It was okay 😅',c:'Rough 😭'}[k]);var m={a:'Yesss, I knew you would crush it! I’m so proud of you, babe 🥳',b:'Okay is still done, and done is great! I’m proud of you for doing your best 🤗',c:'Aww babe, come here 🫂 One exam doesn’t define you. You’re smarter than you think, and I’m so proud of you 💕'};document.getElementById('examMsg').textContent=m[k];go(6)}
 var emojis=['💖','💕','🌸','💗','✨','🌷'];
 function heart(){var h=document.createElement('div');h.className='heart';h.textContent=emojis[Math.floor(Math.random()*emojis.length)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*26)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(function(){h.remove()},10500)}
 function burst(n){for(var i=0;i<n;i++)setTimeout(heart,i*90)}
 setInterval(heart,900);
-function startMusic(){var m=document.getElementById('music');if(m.firstChild)return;m.innerHTML='<iframe id="mf" src="https://www.youtube.com/embed/mF8RkRT5Nrs?autoplay=1&loop=1&playlist=mF8RkRT5Nrs&controls=0&playsinline=1&rel=0" allow="autoplay; encrypted-media"></iframe>'}
+var MUSIC_ID='mF8RkRT5Nrs',START=0,END=0,yt=null,ytReady=false,wantPlay=false;
+(function(){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})();
+window.onYouTubeIframeAPIReady=function(){yt=new YT.Player('mf',{width:220,height:220,videoId:MUSIC_ID,playerVars:{controls:0,playsinline:1,rel:0,start:START},events:{onReady:function(){ytReady=true;if(wantPlay)startMusic()},onStateChange:function(e){if(e.data===0){yt.seekTo(START,true);yt.playVideo()}}}});setInterval(function(){try{if(END&&ytReady&&yt.getCurrentTime()>=END)yt.seekTo(START,true)}catch(x){}},400)};
+function startMusic(){wantPlay=true;if(!ytReady)return;try{yt.seekTo(START,true);yt.playVideo()}catch(x){}}
 function yes(){go(4);burst(60);var c=0;var t=setInterval(function(){burst(15);if(++c>6)clearInterval(t)},700)}
 var no=document.getElementById('no'),tries=0;
 var lines=['No 😢','Are you sure? 🥺','Really?? 💔','Think again 😭','Pretty please 🌹','Just say yes 😘'];
