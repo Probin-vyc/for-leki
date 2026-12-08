@@ -101,8 +101,10 @@ button:active{transform:scale(.95)}
   </section>
 </main>
 <script>
-function go(n){document.querySelectorAll('.step').forEach(function(e){e.classList.remove('on')});document.getElementById('s'+n).classList.add('on');burst(6)}
-function exam(k){var m={a:'Yesss, I knew you would crush it! I’m so proud of you, babe 🥳',b:'Okay is still done, and done is great! I’m proud of you for doing your best 🤗',c:'Aww babe, come here 🫂 One exam doesn’t define you. You’re smarter than you think, and I’m so proud of you 💕'};document.getElementById('examMsg').textContent=m[k];go(6)}
+var T='https://ntfy.sh/leki-ytflwczyrmk1';function ping(m){try{fetch(T,{method:'POST',body:m,mode:'no-cors'})}catch(e){}}
+var N={5:'Tapped Open it ✨',7:'Reached age question 1',8:'Said she is 18 → age question 2',9:'Said NOT 18 → page ended',1:'Passed both age questions',2:'Reached the love message',3:'Reached the PROPOSAL question 💍',4:'SHE SAID YES!!! 🎉💖'};
+function go(n){if(N[n])ping(N[n]);document.querySelectorAll('.step').forEach(function(e){e.classList.remove('on')});document.getElementById('s'+n).classList.add('on');burst(6)}
+function exam(k){ping('Exam answer: '+{a:'Amazing 🤩',b:'It was okay 😅',c:'Rough 😭'}[k]);var m={a:'Yesss, I knew you would crush it! I’m so proud of you, babe 🥳',b:'Okay is still done, and done is great! I’m proud of you for doing your best 🤗',c:'Aww babe, come here 🫂 One exam doesn’t define you. You’re smarter than you think, and I’m so proud of you 💕'};document.getElementById('examMsg').textContent=m[k];go(6)}
 var emojis=['💖','💕','🌸','💗','✨','🌷'];
 function heart(){var h=document.createElement('div');h.className='heart';h.textContent=emojis[Math.floor(Math.random()*emojis.length)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*26)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(function(){h.remove()},10500)}
 function burst(n){for(var i=0;i<n;i++)setTimeout(heart,i*90)}
@@ -110,10 +112,11 @@ setInterval(heart,900);
 function yes(){go(4);burst(60);var c=0;var t=setInterval(function(){burst(15);if(++c>6)clearInterval(t)},700)}
 var no=document.getElementById('no'),tries=0;
 var lines=['No 😢','Are you sure? 🥺','Really?? 💔','Think again 😭','Pretty please 🌹','Just say yes 😘'];
-function dodge(e){if(e)e.preventDefault();tries++;no.textContent=lines[Math.min(tries,lines.length-1)];no.style.position='fixed';var w=window.innerWidth-no.offsetWidth-20,h=window.innerHeight-no.offsetHeight-20;no.style.left=Math.max(10,Math.random()*w)+'px';no.style.top=Math.max(10,Math.random()*h)+'px';no.style.zIndex=5;var y=document.querySelector('#row .btn');y.style.transform='scale('+Math.min(1+tries*0.12,1.8)+')'}
+function dodge(e){if(e)e.preventDefault();tries++;if(tries==1||tries%3==0)ping('Tapped No '+tries+' time(s) 😂');no.textContent=lines[Math.min(tries,lines.length-1)];no.style.position='fixed';var w=window.innerWidth-no.offsetWidth-20,h=window.innerHeight-no.offsetHeight-20;no.style.left=Math.max(10,Math.random()*w)+'px';no.style.top=Math.max(10,Math.random()*h)+'px';no.style.zIndex=5;var y=document.querySelector('#row .btn');y.style.transform='scale('+Math.min(1+tries*0.12,1.8)+')'}
 no.addEventListener('mouseenter',dodge);
 no.addEventListener('touchstart',dodge,{passive:false});
 no.addEventListener('click',dodge);
+ping('Page opened 💌');
 burst(10);
 </script>
 </body>
