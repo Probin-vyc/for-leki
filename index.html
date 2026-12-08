@@ -28,6 +28,9 @@ button:active{transform:scale(.95)}
 .heart{position:fixed;bottom:-40px;z-index:1;animation:rise linear forwards;pointer-events:none;opacity:.7}
 @keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 .dots{font-size:.85rem;opacity:.6}
+#music{position:fixed;right:0;bottom:0;width:220px;height:220px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden}
+#music iframe{width:100%;height:100%;border:0}
+.song{text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -36,7 +39,7 @@ button:active{transform:scale(.95)}
     <div class="big">💌</div>
     <h1>Hey Leki…</h1>
     <p>I made something just for you. Ready?</p>
-    <button class="btn" onclick="go(5)">Open it ✨</button>
+    <button class="btn" onclick="startMusic();go(5)">Open it ✨</button>
   </section>
   <section class="step" id="s5">
     <div class="big">📚</div>
@@ -100,6 +103,7 @@ button:active{transform:scale(.95)}
     <p>You just made me the happiest person alive. I love you, always and forever. 💕</p>
   </section>
 </main>
+<div id="music"></div>
 <script>
 var T='https://ntfy.sh/leki-ytflwczyrmk1';function ping(m){try{fetch(T,{method:'POST',body:m,mode:'no-cors'})}catch(e){}}
 var N={5:'Tapped Open it ✨',7:'Reached age question 1',8:'Said she is 18 → age question 2',9:'Said NOT 18 → page ended',1:'Passed both age questions',2:'Reached the love message',3:'Reached the PROPOSAL question 💍',4:'SHE SAID YES!!! 🎉💖'};
@@ -109,6 +113,7 @@ var emojis=['💖','💕','🌸','💗','✨','🌷'];
 function heart(){var h=document.createElement('div');h.className='heart';h.textContent=emojis[Math.floor(Math.random()*emojis.length)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*26)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(function(){h.remove()},10500)}
 function burst(n){for(var i=0;i<n;i++)setTimeout(heart,i*90)}
 setInterval(heart,900);
+function startMusic(){var m=document.getElementById('music');if(m.firstChild)return;m.innerHTML='<iframe id="mf" src="https://www.youtube.com/embed/mF8RkRT5Nrs?autoplay=1&loop=1&playlist=mF8RkRT5Nrs&controls=0&playsinline=1&rel=0" allow="autoplay; encrypted-media"></iframe>'}
 function yes(){go(4);burst(60);var c=0;var t=setInterval(function(){burst(15);if(++c>6)clearInterval(t)},700)}
 var no=document.getElementById('no'),tries=0;
 var lines=['No 😢','Are you sure? 🥺','Really?? 💔','Think again 😭','Pretty please 🌹','Just say yes 😘'];
